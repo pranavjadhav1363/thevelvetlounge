@@ -1,5 +1,6 @@
 'use client';
 import React, { useState } from 'react';
+import Link from 'next/link';
 import { Menu, X } from 'lucide-react';
 
 export default function Navbar() {
@@ -18,11 +19,11 @@ export default function Navbar() {
           </div>
           
           <div className="hidden md:flex space-x-8">
-            <a href="/" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Home</a>
-            <a href="/menu" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Menu</a>
-            <a href="/events" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Events</a>
-            <a href="/offers" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Offers</a>
-            <a href="/gallery" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Gallery</a>
+            <Link href="/" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Home</Link>
+            <Link href="/menu" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Menu</Link>
+            <Link href="/events" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Events</Link>
+            <Link href="/offers" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Offers</Link>
+            <Link href="/gallery" className="text-gray-300 hover:text-amber-400 transition-colors duration-300">Gallery</Link>
           </div>
 
           {/* Mobile menu button */}
@@ -41,41 +42,41 @@ export default function Navbar() {
       {isMenuOpen && (
         <div className="md:hidden bg-black/95 backdrop-blur-sm border-t border-amber-400/20">
           <div className="px-2 pt-2 pb-3 space-y-1">
-            <a 
+            <Link 
               href="/" 
               className="block px-3 py-2 text-gray-300 hover:text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               Home
-            </a>
-            <a 
+            </Link>
+            <Link 
               href="/menu" 
               className="block px-3 py-2 text-gray-300 hover:text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               Menu
-            </a>
-            <a 
+            </Link>
+            <Link 
               href="/events" 
               className="block px-3 py-2 text-gray-300 hover:text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               Events
-            </a>
-            <a 
+            </Link>
+            <Link 
               href="/offers" 
               className="block px-3 py-2 text-gray-300 hover:text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               Offers
-            </a>
-            <a 
+            </Link>
+            <Link 
               href="/gallery" 
               className="block px-3 py-2 text-gray-300 hover:text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors"
               onClick={() => setIsMenuOpen(false)}
             >
               Gallery
-            </a>
+            </Link>
             <a 
               href="#contact" 
               className="block px-3 py-2 text-gray-300 hover:text-amber-400 hover:bg-amber-400/10 rounded-lg transition-colors"
