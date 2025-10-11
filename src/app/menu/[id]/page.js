@@ -596,54 +596,54 @@ const RestaurantMenuSystem = () => {
         ? 'border-yellow-400/50 bg-gradient-to-r from-yellow-600/10 to-amber-600/10' 
         : 'border-gray-700/50'
     } rounded-2xl shadow-xl overflow-hidden hover:shadow-3xl transition-all duration-500 hover:scale-105 cursor-pointer`}>
-    {/* Left: Image */}
-    <div
-      className="w-40 h-40 flex-shrink-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110 relative"
-      style={{ backgroundImage: `url(${item.image})` }}
-    >
-      {/* Happy Hour Live Badge */}
-      {item.isHappyHour && happyHoursData && happyHoursData.isLive && (
-        <div className="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full animate-pulse font-bold">
-          🔴 LIVE
-        </div>
-      )}
-    </div>
+      {/* Left: Image */}
+      <div
+        className="w-40 h-40 flex-shrink-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110 relative"
+        style={{ backgroundImage: `url(${item.image})` }}
+      >
+        {/* Happy Hour Live Badge */}
+        {item.isHappyHour && happyHoursData && happyHoursData.isLive && (
+          <div className="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded-full animate-pulse font-bold">
+            🔴 LIVE
+          </div>
+        )}
+      </div>
 
-    {/* Right: Content */}
-    <div className="flex flex-col justify-between p-4 flex-grow">
-      <div>
-        <div className="flex items-center gap-2 mb-1">
-          <h4 className={`text-xl font-bold ${
-            item.isHappyHour ? 'text-yellow-400' : 'text-white'
-          } group-hover:text-yellow-400 transition-colors duration-300`}>
-            {item.name}
-          </h4>
-          {item.type && (
-            <div className="flex items-center gap-1">
-              {getFoodTypeIcon(item.type)}
-              <span className="text-xs text-gray-400">{item.type}</span>
-            </div>
-          )}
+      {/* Right: Content */}
+      <div className="flex flex-col justify-between p-4 flex-grow">
+        <div>
+          <div className="flex items-center gap-2 mb-1">
+            <h4 className={`text-xl font-bold ${
+              item.isHappyHour ? 'text-yellow-400' : 'text-white'
+            } group-hover:text-yellow-400 transition-colors duration-300`}>
+              {item.name}
+            </h4>
+            {item.type && item.type !== 'None' && (
+              <div className="flex items-center gap-1">
+                {getFoodTypeIcon(item.type)}
+                {/* <span className="text-xs text-gray-400">{item.type}</span> */}
+              </div>
+            )}
+          </div>
+          <p className="text-gray-300 text-sm leading-relaxed">{item.description}</p>
         </div>
-        <p className="text-gray-300 text-sm leading-relaxed">{item.description}</p>
-      </div>
-      <div className={`mt-2 ${
-        item.isHappyHour ? 'text-yellow-300' : 'text-yellow-400'
-      }`}>
-        <div className="flex items-center gap-2">
-          <span className="text-lg font-semibold">{item.price}</span>
-          {item.originalPrice && item.isCurrentlyDiscounted && (
-            <span className="text-sm text-gray-400 line-through">{item.originalPrice}</span>
-          )}
-          {item.isCurrentlyDiscounted && (
-            <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full font-bold">
-              HAPPY HOUR
-            </span>
-          )}
+        <div className={`mt-2 ${
+          item.isHappyHour ? 'text-yellow-300' : 'text-yellow-400'
+        }`}>
+          <div className="flex items-center gap-2">
+            <span className="text-lg font-semibold">{item.price}</span>
+            {item.originalPrice && item.isCurrentlyDiscounted && (
+              <span className="text-sm text-gray-400 line-through">{item.originalPrice}</span>
+            )}
+            {item.isCurrentlyDiscounted && (
+              <span className="text-xs bg-green-600 text-white px-2 py-1 rounded-full font-bold">
+                HAPPY HOUR
+              </span>
+            )}
+          </div>
         </div>
       </div>
     </div>
-  </div>
   );
 
   // Loading state
@@ -773,30 +773,32 @@ const RestaurantMenuSystem = () => {
             />
           </div>
 
-          {/* Filter Buttons */}
-          <div className="flex items-center gap-2">
-            <Filter className="text-gray-400 w-5 h-5" />
-            <div className="flex gap-2">
-              {['All', 'Veg', 'Non-Veg', 'Egg'].map((filter) => (
-                <button
-                  key={filter}
-                  onClick={() => setSelectedFilter(filter)}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
-                    selectedFilter === filter
+          {/* /* Filter Buttons */} 
+                {(selectedCategory && !['Beverages', 'Drinks'].includes(selectedCategory.name)) && (
+                <div className="flex items-center gap-2">
+                  <Filter className="text-gray-400 w-5 h-5" />
+                  <div className="flex gap-2">
+                  {['All', 'Veg', 'Non-Veg', 'Egg'].map((filter) => (
+                    <button
+                    key={filter}
+                    onClick={() => setSelectedFilter(filter)}
+                    className={`px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 flex items-center gap-2 ${
+                      selectedFilter === filter
                       ? 'bg-yellow-400 text-black'
                       : 'bg-gray-800/50 text-gray-300 hover:bg-gray-700/50 border border-gray-700/50'
-                  }`}
-                >
-                  {filter !== 'All' && getFoodTypeIcon(filter)}
-                  {filter}
-                </button>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
+                    }`}
+                    >
+                    {filter !== 'All' && getFoodTypeIcon(filter)}
+                    {filter}
+                    </button>
+                  ))}
+                  </div>
+                </div>
+                )}
+              </div>
+              </div>
 
-      {/* Mobile Horizontal Carousel */}
+              {/* Mobile Horizontal Carousel */}
       <div className="md:hidden mb-8">
         <div className="flex gap-4 overflow-x-auto pb-4 px-4 scrollbar-hide">
           {categories.map((category) => (
